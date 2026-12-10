@@ -42,7 +42,6 @@ export default function Home() {
     <main>
       <section className="container hero">
         <div className="hero-portrait">
-          <div className="portrait-orbit" aria-hidden="true" />
           <span className="portrait-icon portrait-icon-chart" aria-hidden="true"><BarChart3 size={19} /></span>
           <span className="portrait-icon portrait-icon-data" aria-hidden="true"><Database size={18} /></span>
           <div className="profile-photo-frame">

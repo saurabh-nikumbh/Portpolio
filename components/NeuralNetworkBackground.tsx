@@ -18,7 +18,7 @@ export default function NeuralNetworkBackground() {
     if (!canvas || !context) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const maxDistance = 150;
+    const maxDistance = 165;
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
@@ -37,7 +37,7 @@ export default function NeuralNetworkBackground() {
       canvas.style.height = `${height}px`;
       context?.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const count = Math.min(80, Math.max(30, Math.round((width * height) / 23000)));
+      const count = Math.min(110, Math.max(28, Math.round((width * height) / 14000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -60,8 +60,8 @@ export default function NeuralNetworkBackground() {
             const dy = particle.y - pointer.y;
             const distance = Math.hypot(dx, dy) || 1;
             const influence = Math.max(0, 1 - distance / 190);
-            particle.vx += (dx / distance) * influence * 0.006;
-            particle.vy += (dy / distance) * influence * 0.006;
+            particle.vx -= (dx / distance) * influence * 0.0035;
+            particle.vy -= (dy / distance) * influence * 0.0035;
           }
           particle.vx *= 0.999;
           particle.vy *= 0.999;
@@ -77,13 +77,9 @@ export default function NeuralNetworkBackground() {
           const other = particles[otherIndex];
           const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
           if (distance < maxDistance) {
-            const midpointX = (particle.x + other.x) / 2;
-            const midpointY = (particle.y + other.y) / 2;
-            const pointerDistance = pointer.active ? Math.hypot(midpointX - pointer.x, midpointY - pointer.y) : Infinity;
-            const highlight = pointerDistance < 190 ? (1 - pointerDistance / 190) * 0.3 : 0;
-            context.globalAlpha = Math.min(0.65, (1 - distance / maxDistance) * 0.34 + highlight);
+            context.globalAlpha = (1 - distance / maxDistance) * 0.26;
             context.strokeStyle = networkColor;
-            context.lineWidth = 0.8;
+            context.lineWidth = 0.65;
             context.beginPath();
             context.moveTo(particle.x, particle.y);
             context.lineTo(other.x, other.y);
@@ -91,29 +87,11 @@ export default function NeuralNetworkBackground() {
           }
         }
 
-        context.globalAlpha = 0.65;
+        context.globalAlpha = 0.58;
         context.fillStyle = networkColor;
         context.beginPath();
-        context.arc(particle.x, particle.y, 1.5, 0, Math.PI * 2);
+        context.arc(particle.x, particle.y, 1.25, 0, Math.PI * 2);
         context.fill();
-      }
-
-      if (pointer.active) {
-        const radius = 220;
-        const darkness = document.documentElement.dataset.theme === "light" ? 0.5 : 0.6;
-        const shade = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, radius);
-        shade.addColorStop(0, `rgba(5, 10, 22, ${darkness})`);
-        shade.addColorStop(0.55, `rgba(5, 10, 22, ${darkness * 0.52})`);
-        shade.addColorStop(1, "rgba(5, 10, 22, 0)");
-        context.fillStyle = shade;
-        context.fillRect(pointer.x - radius, pointer.y - radius, radius * 2, radius * 2);
-
-        context.globalAlpha = 0.7;
-        context.strokeStyle = networkColor;
-        context.lineWidth = 1;
-        context.beginPath();
-        context.arc(pointer.x, pointer.y, 8, 0, Math.PI * 2);
-        context.stroke();
       }
 
       context.globalAlpha = 1;
@@ -135,15 +113,14 @@ export default function NeuralNetworkBackground() {
     }
 
     function handlePointerMove(event: PointerEvent) {
+      if (reducedMotion) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
-      if (reducedMotion) draw();
     }
 
     function handlePointerLeave() {
       pointer.active = false;
-      if (reducedMotion) draw();
     }
 
     const themeObserver = new MutationObserver(() => {
