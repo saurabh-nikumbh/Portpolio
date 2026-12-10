@@ -13,12 +13,15 @@ export default function NeuralNetworkBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-    const canvasElement: HTMLCanvasElement = canvas;
-    const contextElement: CanvasRenderingContext2D = context;
+    const canvasContext = (() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return null;
+      const context = canvas.getContext("2d");
+      if (!context) return null;
+      return { canvas, context };
+    })();
+    if (!canvasContext) return;
+    const { canvas, context } = canvasContext;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const maxDistance = 180;
@@ -34,11 +37,11 @@ export default function NeuralNetworkBackground() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvasElement.width = Math.round(width * ratio);
-      canvasElement.height = Math.round(height * ratio);
-      canvasElement.style.width = `${width}px`;
-      canvasElement.style.height = `${height}px`;
-      contextElement.setTransform(ratio, 0, 0, ratio, 0, 0);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
       const count = Math.min(150, Math.max(34, Math.round((width * height) / 11000)));
       particles = Array.from({ length: count }, () => ({
@@ -52,7 +55,7 @@ export default function NeuralNetworkBackground() {
     }
 
     function draw() {
-      contextElement.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, width, height);
 
       for (let index = 0; index < particles.length; index += 1) {
         const particle = particles[index];
@@ -79,24 +82,24 @@ export default function NeuralNetworkBackground() {
           const other = particles[otherIndex];
           const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
           if (distance < maxDistance) {
-            contextElement.globalAlpha = (1 - distance / maxDistance) * 0.3;
-            contextElement.strokeStyle = networkColor;
-            contextElement.lineWidth = 0.65;
-            contextElement.beginPath();
-            contextElement.moveTo(particle.x, particle.y);
-            contextElement.lineTo(other.x, other.y);
-            contextElement.stroke();
+            context.globalAlpha = (1 - distance / maxDistance) * 0.3;
+            context.strokeStyle = networkColor;
+            context.lineWidth = 0.65;
+            context.beginPath();
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(other.x, other.y);
+            context.stroke();
           }
         }
 
-        contextElement.globalAlpha = 0.72;
-        contextElement.fillStyle = networkColor;
-        contextElement.beginPath();
-        contextElement.arc(particle.x, particle.y, 1.4, 0, Math.PI * 2);
-        contextElement.fill();
+        context.globalAlpha = 0.72;
+        context.fillStyle = networkColor;
+        context.beginPath();
+        context.arc(particle.x, particle.y, 1.4, 0, Math.PI * 2);
+        context.fill();
       }
 
-      contextElement.globalAlpha = 1;
+      context.globalAlpha = 1;
     }
 
     function animate(time: number) {
