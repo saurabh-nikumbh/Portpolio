@@ -8,7 +8,7 @@ export const profile = {
   summary: "Data and Business Intelligence professional focused on analytical reporting, KPI standardization, data quality and decision-support solutions.",
   email: "saurabh.nikumbh10@gmail.com",
   linkedin: "https://www.linkedin.com/in/saurabh-nikumbh-b04b9b20b/",
-  github: "https://github.com/",
+  github: "https://github.com/saurabh-nikumbh",
   resume: "/resume/Saurabh_Nikumbh_Resume.pdf"
 };
 
