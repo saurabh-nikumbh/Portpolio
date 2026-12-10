@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   Award,
   BarChart3,
+  BookOpen,
   BriefcaseBusiness,
   Code2,
   Database,
@@ -13,24 +15,14 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Sparkles,
-  Workflow
+  Sparkles
 } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
-import { profile, projects, skills } from "@/data/portfolio";
-
-const sections = [
-  { title: "Experience", description: "My journey across analytics, consulting and business intelligence.", href: "/experience", Icon: BriefcaseBusiness },
-  { title: "Skills & tools", description: "The platforms and technologies I use to turn data into decisions.", href: "#skills", Icon: Code2 },
-  { title: "Certifications", description: "Learning milestones and credentials across data and AI.", href: "/certifications", Icon: Award },
-  { title: "About me", description: "A little more about my work, focus and approach.", href: "/about", Icon: Sparkles },
-  { title: "Get in touch", description: "Have an interesting data challenge? Let’s connect.", href: "/contact", Icon: Mail },
-  { title: "Projects", description: "Explore analytics, BI and applied AI case studies.", href: "/projects", Icon: Workflow }
-];
+import { experience, profile, projects, skills } from "@/data/portfolio";
 
 const skillGroups = ["All", ...new Set(skills.map((skill) => skill.group))];
+const focusAreas = ["Business Intelligence", "Data Analytics", "Analytics Engineering", "Data Engineering", "Generative AI"];
 
 export default function Home() {
   const [activeGroup, setActiveGroup] = useState("All");
@@ -40,7 +32,7 @@ export default function Home() {
 
   return (
     <main>
-      <section className="container hero">
+      <section className="container hero" id="home">
         <div className="hero-portrait">
           <span className="portrait-icon portrait-icon-chart" aria-hidden="true"><BarChart3 size={19} /></span>
           <span className="portrait-icon portrait-icon-data" aria-hidden="true"><Database size={18} /></span>
@@ -69,8 +61,8 @@ export default function Home() {
           <p className="role-line"><Database size={16} /> {profile.role}</p>
           <p className="lead">{profile.summary}</p>
           <div className="hero-actions">
-            <Link className="button" href="/projects">Explore my work <ArrowRight size={16} /></Link>
-            <Link className="button-ghost" href="/contact">Let’s connect <ArrowUpRight size={15} /></Link>
+            <Link className="button" href="/#projects">Explore my work <ArrowRight size={16} /></Link>
+            <Link className="button-ghost" href="/#contact">Let’s connect <ArrowUpRight size={15} /></Link>
           </div>
           <div className="social-links" aria-label="Social profiles">
             <span className="social-label">Find me on</span>
@@ -87,36 +79,100 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container section" aria-labelledby="featured-heading">
+      <section className="container section" id="about" aria-labelledby="about-heading">
         <div className="section-head">
           <div>
-            <div className="eyebrow">SELECTED WORK</div>
-            <h2 id="featured-heading">Featured projects</h2>
-            <p className="muted">Analytics, BI and applied AI concepts from my portfolio.</p>
+            <div className="eyebrow">ABOUT</div>
+            <h2 id="about-heading">Building clarity from data.</h2>
           </div>
-          <Link className="text-link" href="/projects">All projects <ArrowUpRight size={15} /></Link>
         </div>
-        <div className="grid-3">
-          {projects.slice(0, 3).map((project) => <ProjectCard key={project.id} project={project} />)}
+        <div className="about-grid">
+          <div className="about-copy">
+            <p className="lead">{profile.summary} I enjoy translating business questions into structured datasets, meaningful KPIs and useful reporting experiences.</p>
+            <p className="muted">Based in {profile.location}, currently working at EY as a {profile.role}.</p>
+          </div>
+          <div className="focus-card">
+            <div className="eyebrow">AREAS OF FOCUS</div>
+            <div className="focus-list">
+              {focusAreas.map((area) => <span className="chip" key={area}><Sparkles size={13} /> {area}</span>)}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="container section" aria-labelledby="explore-heading">
+      <section className="container section" id="experience" aria-labelledby="experience-heading">
         <div className="section-head">
           <div>
-            <div className="eyebrow">EXPLORE</div>
-            <h2 id="explore-heading">A little more about my work</h2>
-            <p className="muted">Pick a section to explore my experience, toolkit and interests.</p>
+            <div className="eyebrow">CAREER JOURNEY</div>
+            <h2 id="experience-heading">Experience</h2>
+            <p className="muted">Professional experience and progression at EY.</p>
           </div>
         </div>
-        <div className="explore-grid">
-          {sections.map(({ title, description, href, Icon }) => (
-            <Link className="explore-card" href={href} key={title}>
-              <span className="explore-icon"><Icon size={18} /></span>
-              <h3>{title}<ArrowUpRight size={15} /></h3>
-              <p>{description}</p>
-            </Link>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article className="timeline-item" key={item.id}>
+              <h3>{item.role}</h3>
+              <div className="meta">{item.company} · {item.period}</div>
+              <p>{item.description}</p>
+            </article>
           ))}
+        </div>
+      </section>
+
+      <section className="container section" id="projects" aria-labelledby="projects-heading">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">SELECTED WORK</div>
+            <h2 id="projects-heading">Projects & case studies</h2>
+            <p className="muted">Analytics, BI and applied AI concepts from my portfolio.</p>
+          </div>
+        </div>
+        <div className="grid-3">
+          {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+        </div>
+      </section>
+
+      <section className="container section" id="extras" aria-labelledby="extras-heading">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">EXTRAS</div>
+            <h2 id="extras-heading">Learning & credentials</h2>
+            <p className="muted">Selected certification and areas I continue to explore.</p>
+          </div>
+        </div>
+        <div className="extras-grid">
+          <article className="extra-card">
+            <span className="explore-icon"><Award size={19} /></span>
+            <div>
+              <div className="eyebrow">DATABRICKS</div>
+              <h3>Databricks Certified Generative AI Engineer Associate</h3>
+              <p className="muted">Credential earned · Generative AI, LLMs, RAG and model evaluation.</p>
+            </div>
+          </article>
+          <article className="extra-card">
+            <span className="explore-icon"><Code2 size={19} /></span>
+            <div>
+              <div className="eyebrow">PROFESSIONAL FOCUS</div>
+              <h3>Always learning, always improving</h3>
+              <p className="muted">Exploring practical ways to improve analytics, data quality and decision-support workflows.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="container section" id="blogs" aria-labelledby="blogs-heading">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">BLOGS & NOTES</div>
+            <h2 id="blogs-heading">Ideas in progress</h2>
+          </div>
+        </div>
+        <div className="blog-empty">
+          <span className="explore-icon"><BookOpen size={19} /></span>
+          <div>
+            <h3>Articles coming soon</h3>
+            <p className="muted">I’m preparing notes on business intelligence, data quality and applied AI. In the meantime, feel free to <Link className="text-link" href="/#contact">get in touch</Link>.</p>
+          </div>
         </div>
       </section>
 
@@ -145,6 +201,32 @@ export default function Home() {
           {visibleSkills.map((skill) => (
             <span className="chip" key={skill.name}><Code2 size={14} /> {skill.name}</span>
           ))}
+        </div>
+      </section>
+
+      <section className="container section" id="contact" aria-labelledby="contact-heading">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">GET IN TOUCH</div>
+            <h2 id="contact-heading">Let’s connect.</h2>
+            <p className="muted">Open to conversations about analytics, BI, data and applied AI opportunities.</p>
+          </div>
+        </div>
+        <div className="contact-grid">
+          <a className="contact-card" href={`mailto:${profile.email}`}>
+            <span className="explore-icon"><Mail size={18} /></span>
+            <span><small>Email</small><strong>{profile.email}</strong></span>
+            <ArrowUpRight size={16} />
+          </a>
+          <a className="contact-card" href={profile.linkedin} target="_blank" rel="noreferrer">
+            <span className="explore-icon"><Linkedin size={18} /></span>
+            <span><small>LinkedIn</small><strong>Connect with me</strong></span>
+            <ArrowUpRight size={16} />
+          </a>
+          <div className="contact-card">
+            <span className="explore-icon"><MapPin size={18} /></span>
+            <span><small>Location</small><strong>{profile.location}</strong></span>
+          </div>
         </div>
       </section>
     </main>
