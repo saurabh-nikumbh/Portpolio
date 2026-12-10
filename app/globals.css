@@ -16,6 +16,7 @@
   --accent: #79b4ff;
   --accent-strong: #65d8be;
   --accent-soft: #1c2942;
+  --network-color: #67b9ce;
   --shadow: 0 20px 60px #02061740;
 }
 
@@ -32,6 +33,7 @@
   --accent: #355fe5;
   --accent-strong: #078668;
   --accent-soft: #eaf0ff;
+  --network-color: #35989a;
   --shadow: 0 20px 60px #273c6614;
 }
 
@@ -39,6 +41,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 34rem),
     var(--bg);
@@ -49,6 +52,8 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 .container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+.neural-background { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: .43; pointer-events: none; }
+.site-content { position: relative; z-index: 1; }
 
 .nav-wrap {
   position: sticky;
