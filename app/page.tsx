@@ -9,13 +9,18 @@ import {
   BarChart3,
   BookOpen,
   BriefcaseBusiness,
+  BrainCircuit,
   Code2,
   Database,
+  FileSpreadsheet,
   Github,
+  GitBranch,
+  Layers,
   Linkedin,
   Mail,
   MapPin,
-  Sparkles
+  Sparkles,
+  Workflow
 } from "lucide-react";
 import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
@@ -23,6 +28,17 @@ import { experience, profile, projects, skills } from "@/data/portfolio";
 
 const skillGroups = ["All", ...new Set(skills.map((skill) => skill.group))];
 const focusAreas = ["Business Intelligence", "Data Analytics", "Analytics Engineering", "Data Engineering", "Generative AI"];
+const skillIconByName: Record<string, typeof Database> = {
+  "SQL & PostgreSQL": Database,
+  "Power BI": BarChart3,
+  "Microsoft Fabric": Layers,
+  Python: Code2,
+  "Data Modeling": Workflow,
+  "ETL & Data Pipelines": GitBranch,
+  "Generative AI": Sparkles,
+  "Prompt Engineering & RAG": BrainCircuit,
+  Excel: FileSpreadsheet
+};
 
 export default function Home() {
   const [activeGroup, setActiveGroup] = useState("All");
@@ -203,9 +219,18 @@ export default function Home() {
           ))}
         </div>
         <div className="skill-grid" aria-live="polite">
-          {visibleSkills.map((skill) => (
-            <span className="chip" key={skill.name}><Code2 size={14} /> {skill.name}</span>
-          ))}
+          {visibleSkills.map((skill) => {
+            const SkillIcon = skillIconByName[skill.name] ?? Code2;
+            return (
+              <article className="skill-card" key={skill.name}>
+                <span className="skill-icon" aria-hidden="true"><SkillIcon size={20} strokeWidth={1.8} /></span>
+                <span className="skill-card-label">
+                  <strong>{skill.name}</strong>
+                  <small>{skill.group}</small>
+                </span>
+              </article>
+            );
+          })}
         </div>
       </section>
 
