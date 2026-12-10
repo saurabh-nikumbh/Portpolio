@@ -33,32 +33,37 @@ export default function Home() {
   return (
     <main>
       <section className="container hero" id="home">
-        <div className="hero-portrait">
-          <span className="portrait-icon portrait-icon-chart" aria-hidden="true"><BarChart3 size={19} /></span>
-          <span className="portrait-icon portrait-icon-data" aria-hidden="true"><Database size={18} /></span>
-          <div className="profile-photo-frame">
-            <Image
-              className="profile-photo"
-              src="/images/saurabh-profile.png"
-              alt="Portrait of Saurabh K. Nikumbh"
-              width={1024}
-              height={682}
-              priority
-              sizes="(max-width: 640px) 270px, 360px"
-            />
+        <div className="hero-identity">
+          <div className="hero-portrait">
+            <span className="portrait-icon portrait-icon-chart" aria-hidden="true"><BarChart3 size={19} /></span>
+            <span className="portrait-icon portrait-icon-data" aria-hidden="true"><Database size={18} /></span>
+            <div className="profile-photo-frame">
+              <Image
+                className="profile-photo"
+                src="/images/saurabh-profile.png"
+                alt="Portrait of Saurabh K. Nikumbh"
+                width={1024}
+                height={682}
+                priority
+                sizes="(max-width: 640px) 120px, 360px"
+              />
+            </div>
+            <div className="portrait-note">
+              <span className="status-dot" />
+              <span><strong>Based in Pune</strong><small>India · Open to remote</small></span>
+              <MapPin size={16} aria-hidden="true" />
+            </div>
           </div>
-          <div className="portrait-note">
-            <span className="status-dot" />
-            <span><strong>Based in Pune</strong><small>India · Open to remote</small></span>
-            <MapPin size={16} aria-hidden="true" />
+
+          <div className="hero-copy">
+            <span className="status"><span className="status-dot" /> OPEN TO DATA OPPORTUNITIES</span>
+            <p className="eyebrow hero-eyebrow">DATA · INSIGHT · IMPACT</p>
+            <h1>Hi, I’m {profile.name.split(" ")[0]}.<br /><span className="gradient">I make data useful.</span></h1>
+            <p className="role-line"><Database size={16} /> {profile.role}</p>
           </div>
         </div>
 
-        <div className="hero-copy">
-          <span className="status"><span className="status-dot" /> OPEN TO DATA OPPORTUNITIES</span>
-          <p className="eyebrow" style={{ marginTop: 25 }}>DATA · INSIGHT · IMPACT</p>
-          <h1>Hi, I’m {profile.name.split(" ")[0]}.<br /><span className="gradient">I make data useful.</span></h1>
-          <p className="role-line"><Database size={16} /> {profile.role}</p>
+        <div className="hero-details">
           <p className="lead">{profile.summary}</p>
           <div className="hero-actions">
             <Link className="button" href="/#projects">Explore my work <ArrowRight size={16} /></Link>
