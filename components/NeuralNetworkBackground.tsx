@@ -21,7 +21,7 @@ export default function NeuralNetworkBackground() {
     const contextElement: CanvasRenderingContext2D = context;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const maxDistance = 165;
+    const maxDistance = 180;
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
@@ -31,7 +31,7 @@ export default function NeuralNetworkBackground() {
     const pointer = { x: 0, y: 0, active: false };
 
     function resize() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvasElement.width = Math.round(width * ratio);
@@ -40,7 +40,7 @@ export default function NeuralNetworkBackground() {
       canvasElement.style.height = `${height}px`;
       contextElement.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const count = Math.min(110, Math.max(28, Math.round((width * height) / 14000)));
+      const count = Math.min(150, Math.max(34, Math.round((width * height) / 11000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -79,7 +79,7 @@ export default function NeuralNetworkBackground() {
           const other = particles[otherIndex];
           const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
           if (distance < maxDistance) {
-            contextElement.globalAlpha = (1 - distance / maxDistance) * 0.26;
+            contextElement.globalAlpha = (1 - distance / maxDistance) * 0.3;
             contextElement.strokeStyle = networkColor;
             contextElement.lineWidth = 0.65;
             contextElement.beginPath();
@@ -89,10 +89,10 @@ export default function NeuralNetworkBackground() {
           }
         }
 
-        contextElement.globalAlpha = 0.58;
+        contextElement.globalAlpha = 0.72;
         contextElement.fillStyle = networkColor;
         contextElement.beginPath();
-        contextElement.arc(particle.x, particle.y, 1.25, 0, Math.PI * 2);
+        contextElement.arc(particle.x, particle.y, 1.4, 0, Math.PI * 2);
         contextElement.fill();
       }
 

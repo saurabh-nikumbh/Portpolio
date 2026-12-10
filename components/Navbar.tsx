@@ -49,6 +49,7 @@ export default function Navbar() {
             <Link
               key={id}
               href={`/#${id}`}
+              aria-label={label}
               aria-current={activeSection === id ? "location" : undefined}
               onClick={() => setMenuOpen(false)}
             >

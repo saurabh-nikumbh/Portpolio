@@ -58,10 +58,11 @@ export default function Home() {
                 className="profile-photo"
                 src="/images/saurabh-profile.png"
                 alt="Portrait of Saurabh K. Nikumbh"
-                width={1024}
-                height={682}
+                width={1152}
+                height={768}
                 priority
-                sizes="(max-width: 640px) 120px, 360px"
+                quality={90}
+                sizes="(max-width: 640px) 112px, (max-width: 900px) 300px, 380px"
               />
             </div>
             <div className="portrait-note">
