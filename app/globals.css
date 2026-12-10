@@ -88,9 +88,9 @@ button { font: inherit; }
 .profile-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; border: 6px solid var(--surface); border-radius: 50%; transition: transform .45s ease; }
 .profile-photo-frame:hover .profile-photo { transform: scale(1.035); }
 .portrait-icon { position: absolute; z-index: 1; display: grid; width: 43px; height: 43px; place-items: center; color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
-.portrait-icon-chart { top: 62px; left: calc(50% - 180px); }
-.portrait-icon-data { top: 138px; right: calc(50% - 190px); color: var(--accent-strong); }
-.portrait-note { position: absolute; z-index: 2; bottom: 26px; left: calc(50% - 8px); display: flex; align-items: center; gap: 10px; min-width: 205px; padding: 12px 14px; color: var(--text); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+.portrait-icon-chart { top: 62px; left: max(-18px, calc(50% - 180px)); }
+.portrait-icon-data { top: 138px; right: max(-18px, calc(50% - 180px)); color: var(--accent-strong); }
+.portrait-note { position: absolute; z-index: 2; bottom: 26px; left: 50%; display: flex; width: max-content; max-width: calc(100% - 12px); align-items: center; gap: 10px; min-width: 205px; padding: 12px 14px; color: var(--text); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); transform: translateX(-50%); }
 .portrait-note > span:nth-child(2) { display: grid; gap: 3px; }
 .portrait-note strong { font: 600 12px 'Space Grotesk'; }
 .portrait-note small { color: var(--muted); font-size: 10px; }
