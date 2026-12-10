@@ -1,0 +1,2 @@
+import { experience } from "@/data/portfolio";
+export default function Experience(){return <main className="container page"><div className="content-narrow"><div className="eyebrow">CAREER JOURNEY</div><h1 className="page-title">Experience</h1><p className="muted">Professional experience and progression at EY.</p><div className="timeline">{experience.map(e=><div className="timeline-item" key={e.id}><h3>{e.role}</h3><div className="meta">{e.company} · {e.period}</div><p>{e.description}</p></div>)}</div></div></main>}
