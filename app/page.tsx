@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Award,
+  BarChart3,
   BriefcaseBusiness,
   Code2,
   Database,
@@ -16,6 +16,7 @@ import {
   Sparkles,
   Workflow
 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
 import { profile, projects, skills } from "@/data/portfolio";
@@ -40,6 +41,28 @@ export default function Home() {
   return (
     <main>
       <section className="container hero">
+        <div className="hero-portrait">
+          <div className="portrait-orbit" aria-hidden="true" />
+          <span className="portrait-icon portrait-icon-chart" aria-hidden="true"><BarChart3 size={19} /></span>
+          <span className="portrait-icon portrait-icon-data" aria-hidden="true"><Database size={18} /></span>
+          <div className="profile-photo-frame">
+            <Image
+              className="profile-photo"
+              src="/images/saurabh-profile.png"
+              alt="Portrait of Saurabh K. Nikumbh"
+              width={1024}
+              height={682}
+              priority
+              sizes="(max-width: 640px) 270px, 360px"
+            />
+          </div>
+          <div className="portrait-note">
+            <span className="status-dot" />
+            <span><strong>Based in Pune</strong><small>India · Open to remote</small></span>
+            <MapPin size={16} aria-hidden="true" />
+          </div>
+        </div>
+
         <div className="hero-copy">
           <span className="status"><span className="status-dot" /> OPEN TO DATA OPPORTUNITIES</span>
           <p className="eyebrow" style={{ marginTop: 25 }}>DATA · INSIGHT · IMPACT</p>
@@ -62,31 +85,6 @@ export default function Home() {
               <Mail size={16} />
             </a>
           </div>
-        </div>
-
-        <div className="hero-visual" aria-label="Illustrative analytics dashboard">
-          <div className="visual-glow" />
-          <div className="visual-top">
-            <span>ANALYTICS AT A GLANCE</span>
-            <span><span className="status-dot" /> INSIGHT MODE</span>
-          </div>
-          <div className="dashboard-preview">
-            <div className="preview-card">
-              <div className="preview-title"><span>Business intelligence</span><Database size={15} /></div>
-              <strong className="preview-number">Data → Decisions</strong>
-              <span className="preview-change"><ArrowUpRight size={13} /> Reporting with purpose</span>
-            </div>
-            <div className="preview-card">
-              <div className="preview-title"><span>Based in</span><MapPin size={15} /></div>
-              <strong className="preview-number">{profile.location.split(",")[0]}</strong>
-              <span className="preview-change"><MapPin size={12} /> India · Open to remote</span>
-            </div>
-            <div className="preview-card wide">
-              <div className="preview-title"><span>From raw data to useful insight</span><ArrowDownRight size={15} /></div>
-              <div className="sparkline" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
-            </div>
-          </div>
-          <div className="visual-caption"><Sparkles size={14} /> Turning complex questions into clear, actionable insights.</div>
         </div>
       </section>
 
