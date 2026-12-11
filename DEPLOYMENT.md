@@ -1,21 +1,36 @@
-# Deployment & production checklist
+# Vercel deployment checklist
 
-## Before launch
-- [ ] Replace sample copy with verified professional information.
-- [ ] Add a professional headshot and sanitized project images.
-- [ ] Add your actual resume PDF to `public/resume/`.
-- [ ] Replace sample project concepts with real work; remove confidential client information.
-- [ ] Add credential verification URL and date.
-- [ ] Set Supabase auth redirect URLs for local and production domains.
-- [ ] Disable public user registration.
-- [ ] Replace broad authenticated-write RLS policies with an admin-only policy.
-- [ ] Add contact form server action/API route with CAPTCHA/rate limiting and email delivery.
-- [ ] Add privacy notice and analytics consent if analytics is enabled.
-- [ ] Configure custom domain, metadata, sitemap and social preview image.
+## 1. Verify the content
 
-## Vercel
-Set the following environment variables:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- Replace illustrative project descriptions with work you can verify and are permitted to share. Remove confidential client details.
+- Check profile details, dates, links, certification claims, and the headshot.
+- Add the resume at `public/resume/Saurabh_Nikumbh_Resume.pdf` if you want the download link to work.
+- Add a privacy notice and configure analytics consent if analytics is introduced.
 
-Deploy the Next.js app. Keep private keys out of client environment variables.
+## 2. Configure Supabase
+
+- Run every SQL migration in `supabase/migrations/` in filename order. Migration `002_lock_cms_to_admin_role.sql` limits CMS writes and private message reads to admins.
+- Disable public sign-ups and create the administrator account using the Supabase dashboard or an invite.
+- Set that user's trusted **app metadata** to `{"role":"admin"}`. Do not use user-editable `user_metadata` for authorization.
+- Set the Supabase Auth Site URL to the production domain and add production and required Vercel preview URLs to its redirect allow list.
+- `supabase/seed.sql` contains illustrative portfolio projects; review and replace these before using the seed in production.
+
+## 3. Deploy to Vercel
+
+- Import the repository into Vercel as a Next.js project. The default Next.js build and output settings are appropriate.
+- Use Node.js 20 or later.
+- Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel for Production and any Preview environments that need Supabase-backed admin access.
+- Optionally set `NEXT_PUBLIC_SITE_URL` to the canonical production origin (for example, `https://your-domain.example`) to generate canonical sitemap and Open Graph URLs. Vercel's production project URL is used when this is not set.
+- Never add a Supabase service-role key to a `NEXT_PUBLIC_*` variable or the browser bundle.
+- Deploy, then verify the homepage, project pages, theme toggle, and `/admin/login`. Verify admin access only with the configured admin account.
+- Add a custom domain in Vercel and configure DNS as instructed. Update Supabase Auth URLs after the domain is active.
+
+## 4. Local pre-deploy checks
+
+```powershell
+npm ci
+npm run lint
+npm run build
+```
+
+The contact page intentionally offers email and LinkedIn links rather than collecting messages; no email provider or contact form endpoint is configured.

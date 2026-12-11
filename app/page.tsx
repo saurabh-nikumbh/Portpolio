@@ -8,7 +8,6 @@ import {
   Award,
   BarChart3,
   BookOpen,
-  BriefcaseBusiness,
   BrainCircuit,
   Code2,
   Database,

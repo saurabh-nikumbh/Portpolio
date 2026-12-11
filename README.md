@@ -13,29 +13,25 @@ A responsive Next.js portfolio starter with a Supabase-backed private admin area
 > This is a working starter project, not a fully finished visual CMS. The admin dashboard currently provides secure login, overview and database-backed record listings. Create/edit/delete forms and email delivery need to be added/configured before production use. You can manage content through the Supabase Table Editor in the meantime.
 
 ## Requirements
-- Node.js 20+
+- Node.js 20 or later
 - npm
-- Supabase project
+- Supabase project (required for the admin area)
 
 ## Run locally
-1. Extract the ZIP.
-2. Open a terminal in the project folder.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env.local`.
-5. Add your Supabase Project URL and anon/publishable key.
-6. Run the SQL in `supabase/migrations/001_initial_schema.sql` in Supabase SQL Editor.
-7. Optionally run `supabase/seed.sql`.
-8. Create your administrator user in Supabase Dashboard → Authentication → Users. Disable public sign-ups.
-9. Run `npm run dev`.
-10. Visit `http://localhost:3000`; admin login is at `http://localhost:3000/admin/login`.
+1. Run `npm ci`.
+2. Copy `.env.example` to `.env.local` and add your Supabase project URL and anon/publishable key.
+3. Run the SQL migrations in `supabase/migrations/` in filename order in Supabase SQL Editor.
+4. Create an administrator user and set its trusted **app metadata** to `{"role":"admin"}`. Disable public sign-ups.
+5. Optionally run `supabase/seed.sql`. Its project descriptions are illustrative; replace them with verified portfolio content before publishing.
+6. Run `npm run dev`.
+7. Visit `http://localhost:3000`; admin login is at `http://localhost:3000/admin/login`.
 
 ## Supabase setup
 1. Create a project at https://supabase.com.
 2. Open Project Settings → API and copy the Project URL and anon/publishable key.
 3. Paste them into `.env.local`.
-4. Run migration SQL and seed SQL in the SQL Editor.
-5. In Authentication settings, turn off public sign-ups. Create your own user through the dashboard/invite flow.
-6. Important: the included authenticated-write RLS policy is a starter policy. It permits any authenticated user to manage CMS tables. Before production, replace it with an admin-only allowlist/role policy and do not invite untrusted users.
+4. Run all SQL migrations in `supabase/migrations/` in filename order. Migration `002_lock_cms_to_admin_role.sql` restricts CMS writes and private message reads to users with `app_metadata.role` set to `admin`.
+5. In Authentication settings, turn off public sign-ups. Create your administrator through the dashboard/invite flow and set its **app metadata** to `{"role":"admin"}`. Do not use user-editable `user_metadata` for authorization.
 
 ## Content editing
 - Current starter content is in `data/portfolio.ts` for the public demo.
@@ -44,19 +40,24 @@ A responsive Next.js portfolio starter with a Supabase-backed private admin area
 - Add a PDF at `public/resume/Saurabh_Nikumbh_Resume.pdf` for the Download CV link.
 - Replace sample project ideas with actual projects and only publish claims you can substantiate.
 
-## Build
-`npm run build`
+## Validate
+```powershell
+npm ci
+npm run lint
+npm run build
+```
 
 ## Deploy to Vercel
 1. Push this folder to a private/public Git repository.
 2. Import the repository into https://vercel.com.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as project environment variables.
-4. Deploy.
-5. Add your custom domain in Vercel and configure DNS as instructed.
+3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for the Vercel environments you use (Production and Preview as appropriate).
+4. Deploy and verify the public pages and `/admin/login`.
+5. Set the Supabase Auth Site URL and allowed redirect URLs for your production domain and any Vercel preview URLs.
+6. Add your custom domain in Vercel and configure DNS as instructed.
 
 ## Security notes
 - Never expose Supabase service-role keys in browser code or `NEXT_PUBLIC_` variables.
 - Do not rely on hidden UI for authorization; enforce access with Supabase Auth and RLS.
-- The starter middleware refreshes auth sessions. The admin route checks the authenticated user server-side.
+- The middleware refreshes auth sessions. Admin pages verify the authenticated user's trusted `app_metadata.role` server-side, and database RLS enforces the same role.
 - Contact messages can be inserted under a constrained RLS policy, but the UI does not submit them yet.
-- Add a dedicated admin allowlist/role and rate limiting before public launch.
+- The admin area is a read-only CMS starter; content editing is done through Supabase Table Editor.
