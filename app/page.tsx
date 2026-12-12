@@ -66,7 +66,7 @@ export default function Home() {
             </div>
             <div className="portrait-note">
               <span className="status-dot" />
-              <span><strong>Based in Pune</strong><small>India · Open to remote</small></span>
+              <span><strong>Based in Pune</strong><small>India · Open to work</small></span>
               <MapPin size={16} aria-hidden="true" />
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function Home() {
           <div className="hero-copy">
             <span className="status"><span className="status-dot" /> OPEN TO DATA OPPORTUNITIES</span>
             <p className="eyebrow hero-eyebrow">DATA · INSIGHT · IMPACT</p>
-            <h1>Hi, I’m {profile.name.split(" ")[0]}.<br /><span className="gradient">I make data useful.</span></h1>
+            <h1>Hi, I’m {profile.name.split(" ")[0]}.<br /><span className="gradient">Data, engineered for action.</span></h1>
             <p className="role-line"><Database size={16} /> {profile.role}</p>
           </div>
         </div>
